@@ -1,0 +1,295 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+          }
+          
+          /* Animación de entrada de izquierda a derecha */
+          header img, header h1, header .subtitle {
+            animation: slideInFromLeft 2.2s ease-out forwards;
+            transform: translateX(-100%);
+            opacity: 0;
+          }
+          
+          /* Diferentes tiempos para cada elemento */
+          header img {
+            animation-delay: 0s;
+          }
+          
+          header h1 {
+            animation-delay: 0.3s;
+          }
+          
+          header .subtitle {
+            animation-delay: 0.6s;
+          }
+          
+          /* Keyframes para la animación de entrada */
+          @keyframes slideInFromLeft {
+            0% {
+              transform: translateX(-100%);
+              opacity: 0;
+            }
+            100% {
+              transform: translateX(0);
+              opacity: 1;
+            }
+          }
+          
+         
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #ff6a06;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ffd166;
+            margin-bottom: 30px;
+        }
+
+        .menu-section {
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            border-bottom: 2px solid #ff6b6b;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .pizza-card {
+            background: rgba(51, 51, 51, 0.171);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+        }
+
+        .pizza-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .pizza-img-container {
+            width: 300px;
+            height: 200px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .pizza-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.8s ease;
+        }
+
+        .grassos-img{
+            width: 50%;
+            height: 50%;
+            object-fit: contain;
+            transition: transform 0.8s ease;   
+        }
+
+        .pizza-card:hover .pizza-img {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .pizza-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .pizza-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #ffd166;
+        }
+
+        .pizza-description {
+            color: #ddd;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .pizza-price {
+            font-size: 1.3rem;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        /* Smoke effect */
+        .smoke-container {
+            position: fixed;
+            bottom: -100px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .smoke {
+            position: absolute;
+            bottom: 0;
+            width: 10%;
+            min-width: 80px;
+            opacity: 0;
+            animation: rise 10s ease-in-out infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(-800px) scale(2);
+                opacity: 0;
+            }
+        }
+
+        .call-to-action {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(0deg, rgba(255,107,107,0.1) 0%, rgba(0,0,0,0) 100%);
+            border-radius: 10px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-text {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffd166;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: transform 0.3s ease, background 0.3s ease;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background: #ff4d4d;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(0, 0, 0, 0.5);
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .pizza-card, .pizza-card:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .pizza-img-container {
+                width: 100%;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .cta-text {
+                font-size: 1.5rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
